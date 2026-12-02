@@ -387,8 +387,27 @@ function openLink(){
   rpc("find_matches",{p_token:tok}).then(function(o){$("mmsg").textContent="";showRes(o)},netErr);
 }
 
-show(0);
-(function(){var m=/^#t=([0-9a-f]{20,})$/.exec(location.hash);if(m){tok=m[1];try{localStorage.setItem("wt_token",tok)}catch(e){}history.replaceState(null,"",location.pathname+location.search);openLink()}})();
+(function(){
+  var m = /^#t=([0-9a-f]{20,})$/.exec(location.hash);
+
+  if(m){
+    tok = m[1];
+    try {
+      localStorage.setItem("wt_token", tok);
+    } catch(e){}
+
+    history.replaceState(null, "", location.pathname + location.search);
+    openLink();
+    return;
+  }
+
+  if(tok){
+    openLink();
+    return;
+  }
+
+  show(0);
+})();
 </script>
 </body>
 </html>
